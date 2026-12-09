@@ -15,7 +15,7 @@ description: >-
 license: MIT
 compatibility: "Python 3.8+ e acesso HTTPS são opcionais (scripts). Sem rede, funciona com HTML salvo, CSV do Search Console ou texto colado."
 metadata:
-  version: "0.12.0"
+  version: "0.13.0"
   idioma: pt-BR
   base: "Adaptado de claude-seo (AgriciDaniel, MIT)"
 ---

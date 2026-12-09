@@ -16,6 +16,14 @@ Skill de SEO para sites brasileiros, focada em posicionamento orgânico no Googl
 
 ### Claude Code (pasta)
 
+Baixe o `seo-br.zip` da [última versão](https://github.com/marcotmguerra/seo-br-skill/releases/latest) e descompacte em `~/.claude/skills/`:
+
+```bash
+unzip seo-br.zip -d ~/.claude/skills/
+```
+
+Ou pelo Git:
+
 ```bash
 git clone https://github.com/marcotmguerra/seo-br-skill.git
 cp -r seo-br-skill/skills/seo-br ~/.claude/skills/
@@ -26,10 +34,7 @@ projeto". Os scripts usam só Python 3.8+ (sem instalar nada).
 
 ### Claude.ai (web e app)
 
-1. Gere o zip da skill (a pasta `seo-br/` precisa ficar na raiz do zip):
-   ```bash
-   cd seo-br-skill/skills && zip -r ../../seo-br.zip seo-br
-   ```
+1. Baixe o `seo-br.zip` da [última versão](https://github.com/marcotmguerra/seo-br-skill/releases/latest).
 2. Ative a execução de código nas configurações da sua conta e envie o `seo-br.zip`
    na área de Skills. Veja o passo a passo oficial em
    [Using Skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude).
@@ -39,7 +44,7 @@ projeto". Os scripts usam só Python 3.8+ (sem instalar nada).
 
 ### Antigravity
 
-Copie a pasta `skills/seo-br/` para:
+Descompacte o `seo-br.zip` (ou use a pasta `skills/seo-br/` do repositório) e copie a pasta `seo-br/` para:
 
 - **Global** (todos os projetos): `~/.gemini/config/skills/seo-br/`
 - **Projeto**: `.agents/skills/seo-br/`
