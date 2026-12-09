@@ -1,0 +1,64 @@
+# SEO local
+
+Para negócio que atende uma cidade ou região, a maior parte dos cliques de buscas
+como "advogado em <cidade>" ou "imobiliária perto de mim" vai para o **bloco do mapa**
+(os 3 negócios com pin), não para os sites abaixo. O que define esse bloco é,
+principalmente: perfil no Google, distância de quem busca, avaliações e relevância.
+
+## Google Meu Negócio (Perfil da Empresa no Google)
+
+- Categoria principal certa e específica da lista do Google — não invente
+  categoria ("Advogado trabalhista", não só "Advogado"); categorias secundárias para
+  os outros serviços.
+- Nome igual ao nome real do negócio. Encher o nome de palavras-chave viola as
+  regras e pode suspender o perfil.
+- Endereço visível quando atende no local; negócio que atende só no cliente ou
+  on-line oculta o endereço e define a área atendida. Telefone, WhatsApp, horário e
+  site apontando para a página certa.
+- Fotos reais: fachada, equipe, ambiente. Atualizar com frequência.
+- Serviços e descrição preenchidos.
+- **Avaliações**: pedir a clientes satisfeitos, de forma constante, e responder todas,
+  inclusive as negativas, com educação e sem expor dados do cliente.
+- Postagens periódicas.
+
+Sem acesso ao perfil, diga que não foi verificado e passe o checklist ao usuário.
+
+## NAP (nome, endereço, telefone)
+
+Igual em todo lugar: site, perfil no Google, redes sociais, diretórios. No Brasil,
+inclua também:
+- **Descrição única em uma frase** dizendo o que o negócio faz, para quem e onde, igual no site (home e "sobre"), no perfil do Google, Instagram, LinkedIn e diretório do nicho (Jusbrasil, Doctoralia). Sem slogan; em nicho com conselho, sem superlativo.
+- CEP no endereço
+- **Telefone antigo em diretórios**: busque na web o nome do negócio com a cidade (ex.: "Odonto X Belo Horizonte telefone") e confira se diretórios e guias (TeleListas, Apontador, Guiamais, Yelp) mostram número ou endereço antigos. Liste os que achar para o cliente pedir correção.
+- CNPJ ou registro profissional no rodapé (aumenta confiança)
+- WhatsApp como canal principal, com link `wa.me` e mensagem pronta
+
+## Citações e reputação no Brasil
+
+- Diretórios do nicho (ver arquivo do nicho) e locais (guias da cidade, associação
+  comercial); em saúde, por exemplo, mantenha perfil completo no Doctoralia (e
+  diretórios equivalentes do nicho) com o mesmo NAP e avaliações — o portal que
+  domina a busca também pode ser um canal para aparecer.
+- Reclame Aqui: para empresas que atendem consumidor, uma reputação ruim aparece na
+  busca pelo nome da marca.
+- Instagram e Facebook com o mesmo NAP.
+- Fora da internet: endereço do site no cartão de visita, na fachada, no receituário
+  ou papel timbrado, na assinatura de e-mail, na bio do Instagram e na mensagem
+  automática do WhatsApp Business. O Google lembra que o boca a boca é a divulgação
+  que mais dura.
+
+## No site
+
+- Cidade e região no title, H1 e texto das páginas de serviço.
+- Página de contato com endereço em texto (não só em imagem), mapa incorporado e
+  como chegar.
+- Schema `LocalBusiness` (ou o tipo do nicho) com `address`, `telephone`,
+  `openingHoursSpecification`, `areaServed`, `geo`. Ver `references/schema.md`.
+- Se atende várias cidades: uma página por cidade só quando há conteúdo real para
+  cada uma (casos, equipe, endereço, particularidades).
+
+## Medir
+
+- Search Console: buscas com o nome da cidade.
+- Perfil da Empresa: chamadas, rotas, cliques no site.
+- GA4: cliques no botão de WhatsApp e telefone como conversões.

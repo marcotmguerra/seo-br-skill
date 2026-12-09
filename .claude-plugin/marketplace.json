@@ -1,0 +1,14 @@
+{
+  "name": "seo-br",
+  "description": "SEO para sites brasileiros: auditoria técnica e de página, palavras-chave, SEO local, schema, texto humanizado em pt-BR, busca por IA e Search Console.",
+  "owner": {
+    "name": "Marco Guerra"
+  },
+  "plugins": [
+    {
+      "name": "seo-br",
+      "source": "./",
+      "description": "SEO para sites brasileiros: auditoria técnica e de página, palavras-chave, SEO local, schema, texto humanizado em pt-BR, busca por IA e Search Console."
+    }
+  ]
+}

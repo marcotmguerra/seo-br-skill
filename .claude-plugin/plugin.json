@@ -1,0 +1,10 @@
+{
+  "name": "seo-br",
+  "version": "0.12.0",
+  "description": "SEO para sites brasileiros: auditoria técnica e de página, palavras-chave, SEO local, schema, texto humanizado em pt-BR, busca por IA e Search Console.",
+  "author": {
+    "name": "Marco Guerra"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/marcotmguerra/seo-br-skill"
+}
