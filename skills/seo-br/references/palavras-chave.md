@@ -25,7 +25,7 @@ baixa) e explique de onde vem a estimativa.
 Monte 3–5 buscas prontas do serviço e local: `<serviço> <cidade> `, apelido da cidade (`bh`), `<área> <cidade> `, `<serviço> perto de mim ` (só presencial) e, com blog, uma dúvida (`como <problema> `).
 
 > Antes de sugerir as palavras, faça este teste rápido (uns 2 minutos). Ele mostra o que as pessoas buscam de verdade na cidade do cliente.
-> Abra o Google numa aba anônima, digite cada busca abaixo, dê **um espaço no final** e **não aperte Enter**. Me mande as sugestões que aparecerem (pode ser print da tela).
+> Abra o Google numa aba anônima (se for no celular e a anônima bloquear print, use uma aba normal sem estar logado, ou só digite as sugestões), digite cada busca abaixo, dê **um espaço no final** e **não aperte Enter**. Me mande as sugestões que aparecerem (pode ser print da tela). **Ignore sugestões com ícone de relógio**: são o seu histórico, não sugestão do Google.
 > 1. `...`
 > 2. `...`
 > 3. `...`

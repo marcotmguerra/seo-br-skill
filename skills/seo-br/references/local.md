@@ -33,6 +33,21 @@ inclua também:
 - CNPJ ou registro profissional no rodapé (aumenta confiança)
 - WhatsApp como canal principal, com link `wa.me` e mensagem pronta
 
+### Tabela de consistência
+
+Colunas: *Campo | Site (rodapé/contato) | Schema | Perfil da Empresa no Google | Diretório principal do nicho | Situação*. Linhas: Nome, Endereço (com CEP), Telefone/WhatsApp, Horário, Site. Cada célula traz a fonte ou `não conferido`; a situação é `igual`, `diferente (qual)` ou `não conferido`.
+
+- Site e schema: o que os scripts já extraem (rodapé, JSON-LD).
+- Perfil do Google: só por print do usuário ou página pública lida. Peça: *"Mande um print ou o texto do nome, endereço, telefone e horário como aparecem no seu Perfil da Empresa no Google."*
+- Depois da tabela, uma linha com o que unificar e onde. Dado igual em todo lugar evita confusão para o cliente e para o Google; não prometa subir no mapa por isso.
+
+| Campo | Site | Schema | Perfil no Google | Diretório do nicho | Situação |
+|---|---|---|---|---|---|
+| Nome | Clínica Raízes (rodapé) | Clínica Raízes Psicologia | não conferido | não conferido | diferente (falta "Psicologia" no site) |
+| Telefone/WhatsApp | (32) 99999-0000 (contato) | +5532999990000 | não conferido | não conferido | igual (site e schema) |
+
+Unificar: usar "Clínica Raízes Psicologia" no rodapé; conferir o resto no Perfil e no diretório.
+
 ## Citações e reputação no Brasil
 
 - Diretórios do nicho (ver arquivo do nicho) e locais (guias da cidade, associação

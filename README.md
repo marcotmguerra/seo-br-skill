@@ -69,8 +69,8 @@ Console nem dado de cliente.
 ## Como conversar com a skill
 
 A skill trabalha em três passos: **descobre sozinha** o que o site ou o código mostram,
-**pergunta só o que é decisão sua** e **entrega a ação como decisões numeradas** para você
-aprovar.
+**pergunta só o que é decisão sua e espera a resposta**, e depois **entrega o relatório em
+partes**, com as ações como decisões numeradas que dizem quem faz cada uma.
 
 ### 1. Linha de perfil
 
@@ -100,25 +100,28 @@ vale: a skill segue e marca como **estimativa**.
 | Você pede | O que a skill faz |
 |---|---|
 | Algo rápido ("esse title está bom?", "revise esse texto") | Responde direto, sem perguntas |
-| Auditoria ("analise o SEO deste projeto") | Sem contexto salvo: até 4 perguntas de confirmação **e já entrega a análise** na mesma resposta |
-| Correção ("analise e corrija") | Corrige o técnico na hora (canonical, `lang`, sitemap, schema...) e **espera** sua resposta antes de mexer em title, H1, meta ou criar páginas |
+| Auditoria ("analise o SEO deste projeto") | **Duas fases.** Primeiro uma mensagem curta: o que já viu e até 5 perguntas; **espera** sua resposta. Depois junta tudo e entrega o relatório **em partes** (resumo e placar → decisões → concorrentes, links e NAP → o que não conferiu), cada uma terminando em "continuar" |
+| Correção ("analise e corrija") | Corrige o técnico na hora (canonical, `lang`, sitemap, schema...), conta o que fez e **espera** sua resposta antes de mexer em title, H1, meta ou criar páginas |
 | Planejamento ("quais páginas o site precisa?", "palavras-chave", "me entrevista") | **Entrevista em rodadas** de até 5 perguntas (negócio → estrutura de páginas → títulos) e só entrega o plano quando tudo estiver decidido |
 
 Para pedir a entrevista mesmo em outro tipo de pedido: *"me entrevista"*, *"grill me"* ou
-*"vamos planejar com calma"*.
+*"vamos planejar com calma"*. Para pular as perguntas e receber tudo de uma vez: *"faça
+direto"*.
 
 ### 4. Decisões numeradas no fim
 
-A parte de ação do relatório vem assim:
+Cada ação diz quem faz, quanto tempo leva e a prioridade, em linguagem simples:
 
-> ### D1. Trocar o title da home — alta
-> - **Evidência:** `src/pages/index.astro:4` usa "Home"
-> - **Como resolver:** "Psicóloga em Juiz de Fora | Clínica Raízes"
+> ### D1. Trocar o título da home · *Eu faço, no código* · 2 minutos · prioridade alta
+> Hoje o título é "Home" (`src/pages/index.astro:4`), que não diz nada a quem busca.
+> Vou trocar para "Psicóloga em Juiz de Fora | Clínica Raízes".
 >
-> ➡️ Recomendo fazer.
+> ### D2. Pedir avaliações aos pacientes · *Você faz, no Perfil da Empresa* · 15 minutos · prioridade alta
+> 1. No perfil, toque em "Pedir avaliações" e copie o link. 2. Mande com a mensagem pronta…
 
-**Como aprovar:** *"D1, D3 e D4 sim; D2 não"*. No modo correção, o que a skill já arrumou
-sozinha aparece antes, numa lista **"Já corrigi"**, e não precisa de aprovação.
+No fim vem **"Posso aplicar agora: D1"** e **"Com você: D2"**. Responda *"sim"*, *"só D1"* ou
+*"não"*: a skill só mexe nos arquivos depois do seu sim. No modo correção, o que ela já
+arrumou sozinha aparece antes, numa lista **"Já corrigi"**.
 
 ### 5. Site de cliente: bloco pronto para WhatsApp
 
@@ -175,6 +178,13 @@ de 90 dias, confirma se ainda vale). Não guarda senha nem token.
   as políticas do Google tratam como spam.
 - **Bing e Copilot**: de onde cada IA busca e quando vale marcar `FAQPage` (o Google não
   mostra mais, o Bing ainda lê).
+- **Contato no celular** (`--celular`): abre a página em tamanho de celular e confere se o
+  WhatsApp e o telefone estão lá e se o link do WhatsApp responde (não é um clique real, e
+  ela diz isso).
+- **NAP em tabela**: nome, endereço, telefone e horário do site, do schema, do Perfil da
+  Empresa e do diretório do nicho, lado a lado, com a fonte de cada célula.
+- **Prioridade por impacto**: indexação bloqueada primeiro, depois contato e medição,
+  Perfil da Empresa e avaliações, páginas que faltam, confiança e, por fim, refinamentos.
 - **Texto em pt-BR** sem cara de IA, com autoria honesta (quem assina é quem revisou).
 
 ## Exemplos de pedidos

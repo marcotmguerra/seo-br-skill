@@ -59,8 +59,9 @@ Depois monte as buscas do passo 1 e:
 - **Com ferramenta web:** busque e **sugira** até 3 concorrentes diretos e até 3
   referências de outra cidade (busque `<serviço> <capital ou cidade maior do estado>` e
   escolha sites que se destacam em conteúdo e confiança). Diga por que escolheu cada um e
-  peça confirmação em uma pergunta `P…` ("são esses mesmo?"), **sem travar**: siga com
-  eles se não houver resposta.
+  peça confirmação em uma pergunta `P…` ("são esses mesmo?"). Na auditoria, ela vai junto
+  com as perguntas da fase 1 (`references/perguntas.md`); **sem travar** (segue com eles se
+  não houver resposta) só nas exceções em que a auditoria não espera.
 - **Sem ferramenta web:** entregue as buscas prontas para o usuário fazer e explique o
   que mandar de volta.
 
@@ -72,10 +73,11 @@ conversa ou do usuário.
 **Pedido ao usuário** (bloco pronto, no estilo do autocomplete):
 
 > Para eu ver quem está na sua frente, faça este teste (uns 5 minutos). Abra o Google
-> numa **aba anônima** e busque cada termo abaixo, de preferência **estando na cidade do
-> negócio** (fora dela, o mapa muda; mantenha o nome da cidade na busca).
-> Me mande um print ou a lista dos **3 negócios do mapa** e dos **5 primeiros resultados
-> comuns** (sem contar anúncios). Se não puder agora, diga "pular" e sigo com estimativa.
+> numa aba normal **sem estar logado** (no celular, a aba anônima do Chrome bloqueia
+> print) ou numa anônima no computador. Busque cada termo abaixo, de preferência
+> **estando na cidade do negócio** (fora dela, o mapa muda; mantenha o nome da cidade na busca).
+> Mande print ou só **digite os nomes** dos **3 negócios do mapa** e dos **5 primeiros
+> resultados comuns** (sem contar anúncios). Se não puder agora, diga "pular" e sigo com estimativa.
 > 1. `...`
 > 2. `...`
 

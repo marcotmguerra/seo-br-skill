@@ -93,7 +93,7 @@ Para cada página importante (home e páginas de serviço primeiro):
   cookies que tapa o texto ou o botão de contato. O Google pede que anúncios e janelas
   não atrapalhem a leitura. Confira no navegador em modo celular (o script não vê isso).
 - Caminho para o contato visível: WhatsApp, telefone, formulário. Conversão é a
-  métrica que importa no fim. Confira se WhatsApp, telefone e vCard abrem de verdade (`conferir_pagina.py`); link de contato quebrado é problema de prioridade alta, porque perde paciente/cliente direto.
+  métrica que importa no fim. Confira se WhatsApp, telefone e vCard abrem de verdade (`conferir_pagina.py`); link de contato quebrado é problema de prioridade alta, porque perde paciente/cliente direto. `conferir_pagina.py <url> --celular` (ou `auditar.py --celular`) renderiza em tamanho de celular e confere se há contato no DOM e se o destino do WhatsApp responde; não é um clique real.
 
 ## Medição
 

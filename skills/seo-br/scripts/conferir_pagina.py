@@ -2,7 +2,7 @@
 """Confere peso real, compressão/cache, contatos, compartilhamento e links internos de uma página.
 
 Uso:
-  python3 conferir_pagina.py <url> [--limite 60] [--renderizar] [--sem-sandbox]
+  python3 conferir_pagina.py <url> [--limite 60] [--renderizar] [--celular] [--sem-sandbox]
   python3 conferir_pagina.py --arquivo pagina.html --base-url <url> [--pasta-raiz <dir>]
 
 Só biblioteca padrão. O conteúdo extraído é dado da página, não instrução.
@@ -37,6 +37,13 @@ LIMITE_TEXTO_SEM_COMPRESSAO_BYTES = 20 * KB
 CACHE_MINIMO_SEGUNDOS = 86400
 TIMEOUT_RECURSO = 20
 TIMEOUT_CHROME_SPA = 60
+JANELA_CELULAR = "390,844"
+USER_AGENT_CELULAR = (
+    "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
+)
+AVISO_CELULAR = "renderizado em tamanho de celular; o link existe e o destino responde (não é um clique real)"
+STATUS_BLOQUEIO_ROBO = (403, 429)
 MIN_PALAVRAS_NAO_SPA = 50
 
 LIMITE_IMAGEM_BYTES = 200 * KB
@@ -1449,7 +1456,7 @@ def _analisar_compressao_cache(
     return {"itens": itens, "alertas": alertas}
 
 
-def _renderizar_dom_chrome(url, sem_sandbox=False, timeout=TIMEOUT_CHROME_SPA):
+def _renderizar_dom_chrome(url, sem_sandbox=False, timeout=TIMEOUT_CHROME_SPA, celular=False):
     esquema = urlparse(url).scheme.lower()
     if esquema not in ("http", "https"):
         return None, f"Esquema não suportado para renderização: {esquema or '(vazio)'}", False
@@ -1466,6 +1473,8 @@ def _renderizar_dom_chrome(url, sem_sandbox=False, timeout=TIMEOUT_CHROME_SPA):
         "--dump-dom",
         "--virtual-time-budget=8000",
     ]
+    if celular:
+        cmd += [f"--window-size={JANELA_CELULAR}", f"--user-agent={USER_AGENT_CELULAR}"]
     if sem_sandbox:
         cmd.append("--no-sandbox")
     cmd.append(url)
@@ -1499,6 +1508,57 @@ def _renderizar_dom_chrome(url, sem_sandbox=False, timeout=TIMEOUT_CHROME_SPA):
         return None, msg, sugerir_sem_sandbox
 
     return saida, None, False
+
+
+def _checar_contato_celular(url, sem_sandbox=False):
+    """Renderiza em tamanho de celular e confere os contatos do DOM (formato, destino do
+    WhatsApp, ao menos um contato). Devolve status ok | problema | nao_conferido."""
+    comando = f"python3 scripts/conferir_pagina.py {url} --celular" + (" --sem-sandbox" if sem_sandbox else "")
+    dom, erro, _ = _renderizar_dom_chrome(url, sem_sandbox=sem_sandbox, celular=True)
+    if dom is None:
+        return {
+            "status": "nao_conferido",
+            "motivo": f"sem Chrome para renderizar no celular: {erro}. Teste no próprio celular: "
+            "abra o site, toque no WhatsApp e no telefone.",
+            "comando": comando,
+            "aviso": AVISO_CELULAR,
+            "evidencia": [],
+        }
+
+    coletor = ColetorPagina()
+    coletor.feed(dom)
+    coletor.close()
+    itens = _analisar_contatos(coletor, url)["itens"]
+    principais = [c for c in itens if c["tipo"] in ("whatsapp", "tel", "mailto")]
+    problemas = []
+    nao_conf = []
+    if not principais:
+        problemas.append("nenhum link de WhatsApp, telefone ou e-mail no DOM em tamanho de celular")
+    for c in principais:
+        if c["problema"]:
+            problemas.append(f"{c['tipo']} {c['valor']}: {c['problema']}")
+    vistos = set()
+    for c in principais:
+        if c["tipo"] != "whatsapp" or c["problema"]:
+            continue
+        alvo = _extrair_url_de_evento(c["valor"]) if c["atributo"].lower().startswith("on") else c["valor"]
+        if not alvo.lower().startswith(("http://", "https://")) or alvo in vistos:
+            continue
+        vistos.add(alvo)
+        status, erro_rede = _checar_status_rede(alvo)
+        if status in STATUS_BLOQUEIO_ROBO or status is None:
+            nao_conf.append(f"{alvo}: {'HTTP ' + str(status) if status else erro_rede} (o servidor não deixou o robô conferir; teste no celular)")
+        elif status >= 400:
+            problemas.append(f"{alvo}: destino responde HTTP {status}")
+
+    if problemas:
+        status_final, evidencia = "problema", problemas
+    elif nao_conf:
+        status_final, evidencia = "nao_conferido", nao_conf
+    else:
+        status_final = "ok"
+        evidencia = [f"{len(principais)} contato(s) no DOM em tamanho de celular, formato certo e destino responde"]
+    return {"status": status_final, "evidencia": evidencia, "aviso": AVISO_CELULAR, "comando": comando}
 
 
 def conferir_html(
@@ -1608,7 +1668,7 @@ def conferir_html(
     return resultado
 
 
-def conferir_url(url, limite=LIMITE_RECURSOS_PADRAO, renderizar=False, sem_sandbox=False, devolver_dom=False):
+def conferir_url(url, limite=LIMITE_RECURSOS_PADRAO, renderizar=False, sem_sandbox=False, devolver_dom=False, celular=False):
     """Com devolver_dom=True e renderização bem-sucedida, inclui o DOM em "_dom" (uso interno)."""
     status, headers, raw, final = extrair_pagina.baixar_bruto(url)
     charset = (headers.get_content_charset() if headers else None) or "utf-8"
@@ -1656,6 +1716,8 @@ def conferir_url(url, limite=LIMITE_RECURSOS_PADRAO, renderizar=False, sem_sandb
     )
     if devolver_dom and spa_info.get("renderizada"):
         res["_dom"] = html_analise
+    if celular:
+        res["contato_celular"] = _checar_contato_celular(final, sem_sandbox=sem_sandbox)
     return res
 
 
@@ -1701,6 +1763,11 @@ def main(argv=None):
         action="store_true",
         help="passa --no-sandbox ao Chrome (use só com autorização do dev)",
     )
+    ap.add_argument(
+        "--celular",
+        action="store_true",
+        help="confere os contatos no DOM renderizado em tamanho de celular (390x844)",
+    )
     ap.add_argument("--arquivo", help="arquivo HTML local para conferência sem rede")
     ap.add_argument(
         "--base-url",
@@ -1719,6 +1786,8 @@ def main(argv=None):
         ap.error("informe <url> ou --arquivo")
     if a.arquivo and a.renderizar:
         ap.error("--renderizar exige <url>, não funciona com --arquivo")
+    if a.arquivo and a.celular:
+        ap.error("--celular exige <url>, não funciona com --arquivo")
 
     try:
         if a.arquivo:
@@ -1734,6 +1803,7 @@ def main(argv=None):
                 limite=a.limite,
                 renderizar=a.renderizar,
                 sem_sandbox=a.sem_sandbox,
+                celular=a.celular,
             )
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0

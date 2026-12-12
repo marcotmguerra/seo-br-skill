@@ -1525,7 +1525,23 @@ def _checar_nginx_conf(rel_str, conteudo):
     return problemas
 
 
-def _avaliar_compressao_cache_codigo(info, textos, dominio_oficial):
+def _build_tem_assets_versionados(build_info):
+    """True se o build tem arquivo com hash no nome dentro de `assets/`."""
+    if not build_info or not build_info.get("existe"):
+        return False
+    pastas = {build_info.get("pasta_html_abs"), build_info.get("pasta_abs")}
+    for base in pastas:
+        if not base or not (base / "assets").is_dir():
+            continue
+        for _dp, _dns, fns in os.walk(base / "assets"):
+            if any(conferir_pagina._nome_arquivo_versionado(fn) for fn in fns):
+                return True
+    return False
+
+
+def _avaliar_compressao_cache_codigo(info, textos, dominio_oficial, build_info=None):
+    # `/assets/` só acusa se o build tem arquivo com hash ali; sem hash, max-age=0 é correto.
+    assets_versionados = _build_tem_assets_versionados(build_info)
     provas = []
     nginx_arqs = []
     headers_arqs = []
@@ -1542,7 +1558,9 @@ def _avaliar_compressao_cache_codigo(info, textos, dominio_oficial):
             # Se cita /assets/, /_astro/ ou /_next/static/, checa Cache-Control longo
             linhas = conteudo.splitlines()
             for idx, l in enumerate(linhas, 1):
-                if any(seg in l for seg in ("/_astro/", "/assets/", "/_next/static/")):
+                if any(seg in l for seg in ("/_astro/", "/_next/static/")) or (
+                    "/assets/" in l and assets_versionados
+                ):
                     bloco = "\n".join(linhas[idx - 1:idx + 5])
                     if not re.search(r"Cache-Control\s*:[^\n]*(?:immutable|max-age\s*=\s*(?:[89]\d{4,}|\d{6,}))", bloco, re.I):
                         provas.append(f"{rel_str}:{idx} regra de asset versionado sem `Cache-Control` longo")
@@ -1554,7 +1572,9 @@ def _avaliar_compressao_cache_codigo(info, textos, dominio_oficial):
                 dados = {}
             for reg in (dados.get("headers") or []):
                 src = str(reg.get("source") or "")
-                if any(seg in src for seg in ("_astro", "assets", "_next/static")):
+                if any(seg in src for seg in ("_astro", "_next/static")) or (
+                    "assets" in src and assets_versionados
+                ):
                     hdrs = " ".join(str(h.get("value") or "") for h in (reg.get("headers") or []))
                     if not conferir_pagina._tem_cache_longo(hdrs):
                         provas.append(f"{rel_str}:1 regra de `{src}` sem `Cache-Control` longo")
@@ -2067,7 +2087,7 @@ def auditar_codigo(pasta, url=None, pasta_build=None, checar_no_ar=False):
         auditar._executar_seguro("peso", "velocidade", "Peso da página", cmd_padrao,
                                  lambda: _avaliar_peso_codigo(raiz, build_info)),
         auditar._executar_seguro("compressao_cache", "velocidade", "Compressão e cache", None,
-                                 lambda: _avaliar_compressao_cache_codigo(info, textos, dominio_oficial)),
+                                 lambda: _avaliar_compressao_cache_codigo(info, textos, dominio_oficial, build_info)),
         auditar._executar_seguro("contatos", "confianca", "Contatos (WhatsApp, tel, e-mail)", cmd_padrao,
                                  lambda: _avaliar_contatos_codigo(textos, build_info, res_conf_home, dominio_oficial)),
         auditar._executar_seguro("schema_local", "confianca", "Schema (dados estruturados)", cmd_padrao,

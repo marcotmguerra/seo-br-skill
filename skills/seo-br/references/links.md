@@ -28,8 +28,13 @@ linkadas, texto do link).
 - A **API do Search Console não traz esse relatório**. Peça o export: Search Console →
   **Links** → **Exportar** (CSV ou Planilhas) e leia o arquivo. Já as buscas e a posição
   vêm de `scripts/oportunidades.py --api <propriedade>`.
-- Sem Search Console: diga que **não dá para saber quem linka** sem ele, e explique como
-  configurar (verificar o site em search.google.com/search-console).
+- Se o usuário mandar o export ("Mais links de exemplo" ou "Sites com mais links"), conte
+  **sites distintos** (não páginas) e diga que é amostra.
+- **Antes de afirmar qualquer coisa sobre citações**, pergunte se já há link no rodapé de
+  sites de clientes ou de parceiros ("desenvolvido por…") e confira esses sites (GET e
+  procurar o link).
+- Sem Search Console e sem essa conferência: diga **"não sei quem linka"**, nunca "ninguém
+  cita". Explique como configurar (verificar o site em search.google.com/search-console).
 - Nada de "o site tem poucos backlinks" sem essa fonte.
 
 ## 3. Onde buscar links no Brasil

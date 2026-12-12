@@ -1199,6 +1199,7 @@ def auditar_site(
     sem_sandbox=False,
     permitir_npx=False,
     estrategia="mobile",
+    celular=False,
 ):
     """Executa a auditoria básica dos 16 itens e retorna o dicionário estruturado."""
     url_norm = extrair_pagina._normalizar_url_listar(url)
@@ -1251,7 +1252,8 @@ def auditar_site(
         para não ler a página de bloqueio como se fosse o site (ex.: 'og:image ausente')."""
         try:
             res = conferir_pagina.conferir_url(
-                url, renderizar=renderizar, sem_sandbox=sem_sandbox, devolver_dom=True
+                url, renderizar=renderizar, sem_sandbox=sem_sandbox, devolver_dom=True,
+                celular=celular and url == home_url,
             )
         except Exception as e:  # noqa: BLE001
             return None, e
@@ -1416,6 +1418,21 @@ def auditar_site(
             lambda: _avaliar_spam_medicao(site_base, res_varredura, err_varredura),
         ),
     ]
+
+    cel = (res_conf_home or {}).pop("contato_celular", None)
+    if celular and cel:
+        itens.append(
+            _item(
+                "contato_celular",
+                "confianca",
+                "Contato no celular",
+                cel["status"],
+                cel["evidencia"] + [cel["aviso"]],
+                "conferir_pagina --celular: home",
+                motivo=cel.get("motivo") or "; ".join(cel["evidencia"]),
+                comando=cel.get("comando") if cel["status"] == "nao_conferido" else None,
+            )
+        )
 
     if spa_home.get("detectada"):
         for it in itens:
@@ -1596,6 +1613,11 @@ def main(argv=None):
         help="renderiza home e contato em Chrome headless antes de conferir",
     )
     ap.add_argument(
+        "--celular",
+        action="store_true",
+        help="confere os contatos da home renderizada em tamanho de celular (Chrome)",
+    )
+    ap.add_argument(
         "--sem-sandbox",
         action="store_true",
         help="passa --no-sandbox ao Chrome/Lighthouse (só com autorização do dev)",
@@ -1638,6 +1660,7 @@ def main(argv=None):
                     sem_sandbox=a.sem_sandbox,
                     permitir_npx=a.permitir_npx,
                     estrategia=a.estrategia,
+                    celular=a.celular,
                 )
                 res = auditar_codigo.comparar_codigo_e_site(
                     res_cod, res_site, auditar_codigo.detectar_outro_site(res_cod, url)
@@ -1653,6 +1676,7 @@ def main(argv=None):
                 sem_sandbox=a.sem_sandbox,
                 permitir_npx=a.permitir_npx,
                 estrategia=a.estrategia,
+                celular=a.celular,
             )
         if a.saida == "json":
             print(json.dumps(res, ensure_ascii=False, indent=2))
