@@ -166,6 +166,15 @@ de 90 dias, confirma se ainda vale). Não guarda senha nem token.
 - **Pergunta em vez de supor**, com palpite e recomendação em cada pergunta, e entrega a
   ação como decisões numeradas (veja "Como conversar com a skill"); guarda as respostas
   em `seo-contexto.md` no projeto.
+- **Concorrentes**: pergunta quem o cliente conhece (concorrente da cidade e referência
+  de outra cidade); se ele não souber, pesquisa e sugere. Compara páginas, perfil no
+  Google e quem cita cada um, com a fonte em cada célula, e pede o print do mapa quando
+  a busca da IA não mostra o ranking local.
+- **Links e autoridade**: onde conseguir links no Brasil (associações, parceiros,
+  imprensa local, conteúdo citável, menção sem link), mensagem pronta para pedir e o que
+  as políticas do Google tratam como spam.
+- **Bing e Copilot**: de onde cada IA busca e quando vale marcar `FAQPage` (o Google não
+  mostra mais, o Bing ainda lê).
 - **Texto em pt-BR** sem cara de IA, com autoria honesta (quem assina é quem revisou).
 
 ## Exemplos de pedidos
@@ -184,6 +193,8 @@ de 90 dias, confirma se ainda vale). Não guarda senha nem token.
 - "Analise essa página pelo HTML que anexei (salvei em `pagina.html`, a URL oficial é https://exemplo.com.br/servicos)"
 - "Esse title e H1 estão bons para o Google?"
 - "Quais palavras-chave uma imobiliária em Barbacena deveria usar?"
+- "Por que meu concorrente aparece antes de mim no Google?"
+- "Como consigo mais links para o site da minha imobiliária em Contagem?"
 - "Revise esse texto para soar menos robótico"
 - "Meu site aparece quando perguntam no ChatGPT sobre direito trabalhista em BH? O que eu faço?"
 
@@ -213,6 +224,8 @@ skills/
       perguntas.md              formato das perguntas, quando perguntar e entrevista em rodadas
       contexto-modelo.md        modelo do seo-contexto.md salvo no projeto
       paginas-em-escala.md      páginas por bairro/cidade sem conteúdo fraco
+      concorrentes.md           quem aparece na frente e por quê (fontes, sugestão, tabela)
+      links.md                  conquista de links no Brasil e o que é spam para o Google
       nichos/
         advocacia.md
         imobiliario.md

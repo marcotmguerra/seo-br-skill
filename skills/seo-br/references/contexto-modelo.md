@@ -47,6 +47,12 @@ atualizado_em: AAAA-MM-DD
 ## Buscas do autocomplete coletadas
 - `<busca>` (AAAA-MM-DD): sugestão 1; sugestão 2; ...
 
+## Concorrentes
+- Até 3: site e data da análise (AAAA-MM-DD)
+
+## Links conquistados ou pedidos
+- Site, data e situação (pedido, aceito, no ar). Sem dados pessoais de contato.
+
 ## Decisões já tomadas
 - Ex.: não criar página de convênio
 

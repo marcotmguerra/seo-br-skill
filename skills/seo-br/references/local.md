@@ -39,6 +39,7 @@ inclua também:
   comercial); em saúde, por exemplo, mantenha perfil completo no Doctoralia (e
   diretórios equivalentes do nicho) com o mesmo NAP e avaliações — o portal que
   domina a busca também pode ser um canal para aparecer.
+- Diretórios valem pela visibilidade e pelo NAP; para links de associações, parceiros e imprensa, veja `references/links.md`.
 - Reclame Aqui: para empresas que atendem consumidor, uma reputação ruim aparece na
   busca pelo nome da marca.
 - Instagram e Facebook com o mesmo NAP.

@@ -11,10 +11,21 @@ resultado com avaliação própria no site.
 - Só marque o que está visível na página. Dados escondidos ou falsos (avaliações
   inventadas, por exemplo) violam as regras do Google.
 - Valide no Teste de pesquisa aprimorada do Google e no validator.schema.org.
-- **Situação atual**: `FAQPage` e `HowTo` não geram mais resultado rico no Google.
-  Manter um `FAQPage` existente não faz mal, mas não venda a adição como ganho de
-  visibilidade. Avaliações próprias (`AggregateRating` de si mesmo em `LocalBusiness`)
-  não geram estrelas.
+- **Situação atual**: `FAQPage` e `HowTo` não geram mais resultado rico no Google
+  (o de FAQ saiu de vez em 7/5/2026). Avaliações próprias (`AggregateRating` de si
+  mesmo em `LocalBusiness`) não geram estrelas.
+- **`FAQPage` fora do Google:** o Bing lê schema.org, e a Microsoft disse em 2025 que o
+  schema ajuda os modelos do Bing e do Copilot a entender o conteúdo. O Bing não
+  publica regra própria de resultado rico de FAQ, e nenhum estudo mostrou que o schema
+  aumenta citações em IA. Então: se a página **já tem perguntas e respostas visíveis**
+  e úteis, marque com `FAQPage` (custa pouco e pode ajudar no Bing e no Copilot); não
+  crie FAQ só para ter o schema, não marque pergunta que não está na página e não
+  prometa resultado. O que pesa mais é o texto da resposta, que a IA lê de qualquer
+  jeito. Valide também no **Validador de marcação** do Bing Webmaster Tools.
+  Explique ao usuário assim: *"No Google, esse código não muda mais nada na aparência
+  do resultado. Ele continua valendo para o Bing, que alimenta o Copilot e parte das
+  buscas do ChatGPT. Como as perguntas já estão na página, marcar custa pouco; só não
+  dá para prometer resultado."*
 
 ## Conferir um JSON-LD existente
 

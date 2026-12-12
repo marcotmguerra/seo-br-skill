@@ -15,6 +15,8 @@ brigar onde o portal domina e ganhar nos detalhes locais.
 ZAP Imóveis, VivaReal, OLX, QuintoAndar, Imovelweb, Chaves na Mão dominam termos como
 "apartamento à venda em <cidade>". Para um site pequeno, esses termos são difíceis.
 
+Portal é canal, não alvo; para comparar com imobiliárias que aparecem na busca, veja `references/concorrentes.md`.
+
 Onde o site pequeno ganha:
 - **Bairro**: "casas à venda no bairro X em <cidade>", com página do bairro (o que tem
   perto, perfil, faixa de preço, imóveis disponíveis).

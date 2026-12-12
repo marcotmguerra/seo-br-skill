@@ -31,6 +31,7 @@ menores". Se estiver tudo certo, não escreva nada sobre IA.
 - **Cloudflare**: o recurso da Cloudflare de bloquear robôs de IA não aparece no
   `robots.txt`. Quando o site usar Cloudflare, diga: "não consigo ver daqui; confira
   no painel da Cloudflare".
+- **De onde cada IA busca** (para saber onde aparecer): Copilot usa o Bing; o ChatGPT tem índice próprio e também usa o Bing como parceiro (a OpenAI não diz em que proporção); Gemini e AI Overviews usam o Google; o Claude usa o Brave Search; o Perplexity tem índice próprio. Por isso, estar bem no Bing (cadastro no Bing Webmaster Tools, sitemap e IndexNow para avisar páginas novas ou mudadas) vale para mais de uma IA. Não afirme a fonte de outra IA sem conferir: isso muda com frequência.
 - **Bing Webmaster Tools**: o cadastro não se confere de fora. Quando o usuário perguntar sobre IA, oriente a abrir o relatório **AI Performance** no Bing Webmaster Tools.
 
 ## O que aumenta a chance de ser citado

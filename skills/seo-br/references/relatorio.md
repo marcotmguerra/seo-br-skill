@@ -47,6 +47,9 @@ Use esta ordem fixa para auditorias de site inteiro e pelo código. Toda respost
 
 Aprove pelos números (ex.: *D1, D3 e D4 sim; D2 não*).
 
+## Concorrentes e links
+*(Opcional: só quando a análise foi feita.)* <tabela comparativa resumida, até 5 oportunidades de link e a fonte de cada uma. As ações viram itens em `## Decisões`, não ficam soltas aqui>
+
 ## Mensagem para o cliente
 <se houver perguntas para o cliente final: bloco pronto para WhatsApp com no máximo 5 perguntas, pulando o que já se sabe, + buscas sugeridas para autocomplete com as instruções de `references/palavras-chave.md`>
 

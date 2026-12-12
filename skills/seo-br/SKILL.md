@@ -4,18 +4,18 @@ description: >-
   SEO para sites brasileiros: auditoria de site, página ou código-fonte,
   title/H1/meta description, palavras-chave gratuitas, SEO local (Google Meu Negócio,
   NAP, WhatsApp), schema, conteúdo E-E-A-T, texto humanizado em pt-BR, busca por IA e
-  Search Console. Use sempre que o usuário pedir para analisar, auditar ou melhorar o
+  Search Console, análise de concorrentes e conquista de links (link building). Use sempre que o usuário pedir para analisar, auditar ou melhorar o
   SEO ou o posicionamento de um site, página ou texto, analisar o SEO do código ou do
   projeto (Astro, Next.js, React, WordPress), avaliar título/H1/meta, achar
   palavras-chave, aparecer no Google Maps ou em respostas de IA (ChatGPT, Claude,
   Perplexity, Google), escrever para ranquear ou medir SEO, mesmo sem dizer "SEO"
   (ex.: "por que meu site não aparece no Google?", "esse título está bom para o Google?", "analise o
-  SEO desse site", "revise o SEO deste projeto"). Guias de nicho para advocacia,
+  SEO desse site", "revise o SEO deste projeto", "por que meu concorrente aparece antes de mim?"). Guias de nicho para advocacia,
   odontologia, imobiliário e e-commerce; método geral para outros negócios.
 license: MIT
 compatibility: "Python 3.8+ e acesso HTTPS são opcionais (scripts). Sem rede, funciona com HTML salvo, CSV do Search Console ou texto colado."
 metadata:
-  version: "0.13.0"
+  version: "0.14.0"
   idioma: pt-BR
   base: "Adaptado de claude-seo (AgriciDaniel, MIT)"
 ---
@@ -48,6 +48,8 @@ Identifique a tarefa e leia só o arquivo de referência que ela pede:
 | Escrever ou revisar texto (tom humano) | `references/escrita-humana.md` |
 | Medir resultado, Search Console | `references/acompanhamento.md` |
 | Busca por IA (ChatGPT, Claude, Perplexity, Gemini) | `references/busca-ia.md` |
+| Concorrentes: quem aparece na frente e por quê | `references/concorrentes.md` |
+| Links, autoridade, parcerias, imprensa | `references/links.md` |
 | Perguntas, briefing e entrevista em rodadas | `references/perguntas.md` |
 | Contexto salvo do projeto | `references/contexto-modelo.md` |
 
@@ -103,6 +105,8 @@ Site publicado (Windows: `python` ou `py`):
 
 Search Console: com token ou CSV, rode `oportunidades.py` e use as tabelas em "Estratégia" (única fonte real de posição e cliques). Nunca invente página não lida.
 
+Concorrentes e links seguem a ordem de fontes de `references/concorrentes.md` (ferramenta web, pedido ao usuário, Search Console); o resultado da ferramenta web não é o ranking local.
+
 ## 4. Perguntas e buscas reais
 
 Procure `seo-contexto.md` na raiz ou `docs/` (confirme se > 90 dias) e peça permissão para salvar (`references/contexto-modelo.md`). Descubra antes o que código/site mostram e transforme fatos achados em palpite; pergunte só decisões em `❓ **P1 — <tema>:** <pergunta + palpite>` + `➡️ <recomendação>` (respostas por número; bloco pronto de WhatsApp para o cliente final, máx. 5, quando o dev não sabe). Detalhes em `references/perguntas.md`; uma vez por conversa, peça 3–5 buscas do autocomplete (`references/palavras-chave.md`).
@@ -130,6 +134,7 @@ Sem Search Console nem respostas suficientes (`references/perguntas.md`):
   - **Destino de CTAs:** botões dos posts devem levar ao serviço certo.
   - **Conteúdo sem fonte:** em YMYL, apontar exemplo sem lei ou órgão oficial.
   - **Medição:** GA4/GTM e cliques em WhatsApp/tel (se ausente no HTML, confirmar no painel).
+  - **Concorrência e autoridade:** em negócio local, ofereça em uma linha comparar com até 3 concorrentes e listar oportunidades de link (`references/concorrentes.md`, `references/links.md`).
   - **Exigências do nicho:** normas do conselho e termos restritos (arquivo do nicho).
 
 **Prioridade:** 1) Contato/medição quebrados e URLs antigas sem 301; 2) Google Meu Negócio e avaliações; 3) Serviço sem página e lead errado; 4) E-E-A-T; 5) Title, H1, meta e conteúdo raso; 6) Técnico real.
@@ -154,4 +159,5 @@ Ordem fixa: `references/relatorio.md`. Comece pela linha de perfil (`**Projeto:*
 - Prometer posição ou prazo exato (~2–3 meses para efeito).
 - Vender `FAQPage`/`HowTo` como resultado rico (nem `AggregateRating` próprio em `LocalBusiness`).
 - Chamar de "ok" o que não foi testado.
+- Inventar número de backlinks, tráfego ou autoridade de domínio de qualquer site.
 - Refazer o que já funciona.

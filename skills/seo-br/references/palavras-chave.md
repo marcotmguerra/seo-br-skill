@@ -15,7 +15,7 @@ Com Search Console, comece por `scripts/oportunidades.py` (buscas que já trazem
 | Pesquisas relacionadas (fim da página) | variações e sinônimos | |
 | Google Trends | sazonalidade e comparação entre termos, por estado | mostra tendência relativa, não volume |
 | Planejador de Palavras-chave (Google Ads) | faixa de volume | exige conta do Google Ads |
-| Concorrentes | títulos e H1 das páginas que ranqueiam | |
+| Concorrentes | títulos e H1 das páginas que ranqueiam | método em `references/concorrentes.md` |
 
 **Nunca invente volume de busca.** Sem fonte, use faixas qualitativas (alta, média,
 baixa) e explique de onde vem a estimativa.

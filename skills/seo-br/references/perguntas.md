@@ -49,6 +49,7 @@ Em **nicho regulado** (saúde, direito, contabilidade, engenharia, veterinária)
 ## Buscas no Google e "não sei"
 
 - Peça 3–5 buscas no autocomplete usando o modelo e as instruções completas de `references/palavras-chave.md` (aba anônima, espaço no final, sem Enter, aceita print) e ofereça seguir com estimativas se preferir pular.
+- O pedido do print do mapa e dos primeiros resultados (`references/concorrentes.md`) pode ir junto com as buscas do autocomplete e conta no limite de perguntas da rodada.
 - **"Não sei" ou pular** vale como resposta: siga com a recomendação da skill e marque o que faltou como **estimativa**.
 
 ## Entrevista em rodadas (planejamento)
