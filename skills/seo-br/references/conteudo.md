@@ -51,6 +51,13 @@ atender.
 - Tem data de publicação e de atualização **visíveis no texto** em post. Troque "atualizado em" só quando o conteúdo mudou de verdade (preço, lei, horário, foto); mudar só a data sem mudar o conteúdo não ajuda e pode enganar o leitor. Temas que mudam (benefícios, juros, leis) e páginas que trazem contato devem ser revisados a cada 3 a 6 meses.
 - Texto longo dividido em seções com subtítulos, parágrafos curtos, sem erro de
   ortografia.
+- Cobre o assunto por completo: os subtemas, perguntas vizinhas e termos
+  relacionados que quem entende do tema esperaria encontrar (numa página de
+  implante: enxerto, prótese, recuperação, contraindicações). Isso é completude
+  do tema, não lista de sinônimos para espalhar pelo texto: forçar termo
+  relacionado vira excesso de palavras-chave e piora a leitura. Não fale em
+  "LSI keywords" nem em porcentagem de densidade; o Google não usa LSI e não
+  tem densidade preferida.
 - Leva para a página de serviço e para o contato.
 - Não promete resultado ("ganhe sua causa", "aprovação garantida").
 
