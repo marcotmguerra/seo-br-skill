@@ -51,7 +51,7 @@ Consulte quando tiver dúvida sobre um fundamento. A medição vem do `auditar.p
 ## Imagens
 - **O que é:** fotos, ilustrações, ícones e a imagem de compartilhamento (`og:image`).
 - **Quando é problema:** arquivos pesados (> 200 KB, ou PNG/JPEG > 100 KB), imagens de conteúdo sem atributo `alt` descritivo, falta de dimensões (causa CLS) ou `og:image` ausente/SVG (WhatsApp e Facebook não exibem SVG).
-- **Como corrigir:** converta fotos para WebP ou AVIF, defina `width`/`height`, use `alt` descritivo em imagens informativas (`alt=""` em decorativas) e `og:image` absoluta em PNG/JPG 1200×630.
+- **Como corrigir:** converta fotos para WebP ou AVIF, defina `width`/`height`, use `alt` descritivo em imagens informativas (`alt=""` em decorativas) e `og:image` absoluta em PNG/JPG 1200×630. Nomeie o arquivo de forma curta e descritiva, com hífens e sem acento (`consultorio-odontologico-savassi.webp`, não `IMG_2041.jpg`): o nome dá ao Google só uma pista leve sobre a imagem, então é refinamento barato, nunca problema no placar, e não substitui o `alt`. Não encha o nome de palavras-chave.
 
 ## Mobile
 - **O que é:** adaptação do site para telas pequenas, onde ocorre a maioria das buscas locais.
